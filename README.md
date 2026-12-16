@@ -1,5 +1,4 @@
-# bobo-saving
-# 波波省錢助手🐾 V6
+# 波波省錢助手 V6
 
 ## 部署
 1. GitHub 建立 public repository `bobo-saving`。公開網站會公開波波照片與優惠資料，請確認同意。

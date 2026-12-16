@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-16",
+  "sources": {
+    "ts": "https://mkp.taishinbank.com.tw/TsCms/marketing/expose/WM_20261030132826203/index.html",
+    "ct": "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html",
+    "lai": "https://card.ubot.com.tw/eCard_source/html/CardDetail/cardDetail201.htm",
+    "ji": "https://card.ubot.com.tw/ecard_source/html/CardDetail/cardDetail202.htm",
+    "px": "https://marketing.pxpayplus.com/pxplus_marketing_page/activity_content_page?EventId=130",
+    "bill": "https://marketing.pxpayplus.com/pxplus_marketing_page/activity_content_page?EventId=105",
+    "nhi": "https://cloudicweb.nhi.gov.tw/nhiapp/PayBill/WebPayment.aspx",
+    "ic": "https://www.icashpay.com.tw/index/faq",
+    "tax": "https://paytax.nat.gov.tw/",
+    "seven": "https://www.7-11.com.tw/service/pay.aspx"
+  },
+  "rules": [
+    {
+      "id": "ct",
+      "items": [
+        "@general"
+      ],
+      "name": "中信 LINE Pay",
+      "rate": 1,
+      "source": "ct",
+      "start": "2026-07-01",
+      "end": "2026-12-31",
+      "note": "一般消費；須確認商家接受及排除條款",
+      "status": "pending"
+    },
+    {
+      "id": "ji",
+      "items": [
+        "@general"
+      ],
+      "name": "聯邦吉鶴",
+      "rate": 1,
+      "source": "ji",
+      "start": "2026-07-01",
+      "end": "2026-12-31",
+      "note": "一般消費；日幣2.5%；不計新戶加碼",
+      "rates": {
+        "JPY": 2.5
+      },
+      "status": "pending"
+    },
+    {
+      "id": "lai",
+      "items": [
+        "@general"
+      ],
+      "name": "聯邦賴點",
+      "rate": 1,
+      "source": "lai",
+      "start": "2026-07-01",
+      "end": "2026-12-31",
+      "note": "一般消費；外幣3%；須電子帳單及綁定",
+      "rates": {
+        "JPY": 3,
+        "FX": 3
+      },
+      "status": "pending"
+    },
+    {
+      "id": "lai-line",
+      "items": [
+        "@general"
+      ],
+      "name": "聯邦賴點＋LINE Pay",
+      "rate": 1,
+      "source": "lai",
+      "start": "2026-07-01",
+      "end": "2026-12-31",
+      "note": "單筆滿100加碼1%，月上限200點；須商家支援及電子帳單",
+      "currencies": [
+        "TWD"
+      ],
+      "bonusRate": 1,
+      "bonusMin": 100,
+      "bonusCap": 200,
+      "capInput": "left",
+      "status": "pending"
+    },
+    {
+      "id": "daily",
+      "items": [
+        "Uber",
+        "高鐵",
+        "台鐵",
+        "寶雅",
+        "屈臣氏"
+      ],
+      "name": "Richart · 天天刷",
+      "rate": 3.3,
+      "source": "ts",
+      "start": "2026-07-01",
+      "end": "2027-12-31",
+      "note": "直接刷卡或 Apple Pay（通路支援時）；逐筆捨去；上限依官方細則",
+      "level1": 1.3,
+      "rounding": "floor"
+    },
+    {
+      "id": "fuel",
+      "items": [
+        "中油"
+      ],
+      "name": "Richart · 天天刷",
+      "rate": 3.3,
+      "source": "ts",
+      "start": "2026-07-01",
+      "end": "2027-12-31",
+      "note": "限直營，不含中油Pay；逐筆捨去；上限依官方細則",
+      "level1": 1.3,
+      "rounding": "floor"
+    },
+    {
+      "id": "food",
+      "items": [
+        "Uber Eats 外送",
+        "foodpanda 外送"
+      ],
+      "name": "Richart · 好饗刷",
+      "rate": 3.3,
+      "source": "ts",
+      "start": "2026-07-01",
+      "end": "2027-12-31",
+      "note": "平台直接輸入卡號；逐筆捨去；上限依官方細則",
+      "level1": 1.3,
+      "rounding": "floor"
+    },
+    {
+      "id": "pickup",
+      "items": [
+        "Uber Eats 自取",
+        "foodpanda 自取"
+      ],
+      "name": "Richart · 好饗刷",
+      "rate": 3.3,
+      "source": "ts",
+      "start": "2026-07-01",
+      "end": "2027-12-31",
+      "note": "自取交易認定待確認；逐筆捨去；上限依官方細則",
+      "level1": 1.3,
+      "rounding": "floor",
+      "status": "pending"
+    },
+    {
+      "id": "online",
+      "items": [
+        "蝦皮",
+        "淘寶",
+        "酷澎",
+        "ChatGPT Plus"
+      ],
+      "name": "Richart · 數趣刷",
+      "rate": 3.3,
+      "source": "ts",
+      "start": "2026-07-01",
+      "end": "2027-12-31",
+      "note": "平台直接請款，不含 App Store 代收；逐筆捨去；上限依官方細則",
+      "level1": 1.3,
+      "rounding": "floor"
+    },
+    {
+      "id": "travel",
+      "items": [
+        "Agoda",
+        "Booking.com"
+      ],
+      "name": "Richart · 玩旅刷",
+      "rate": 3.3,
+      "source": "ts",
+      "start": "2026-07-01",
+      "end": "2027-12-31",
+      "note": "平台直接請款；現場付款另判斷；逐筆捨去；上限依官方細則",
+      "level1": 1.3,
+      "rounding": "floor"
+    },
+    {
+      "id": "pay",
+      "items": [
+        "全家",
+        "7-11",
+        "麥當勞"
+      ],
+      "name": "Richart · Pay著刷",
+      "rate": 3.8,
+      "source": "ts",
+      "start": "2026-07-01",
+      "end": "2027-12-31",
+      "note": "限台新Pay（麥當勞須支援TWQR），不是 Apple Pay；逐筆捨去；上限依官方細則",
+      "level1": 1.3,
+      "rounding": "floor",
+      "condition": "pay"
+    },
+    {
+      "id": "dining",
+      "items": [
+        "爭鮮",
+        "八曜和茶",
+        "迷客夏",
+        "50嵐（五十嵐）",
+        "肯德基"
+      ],
+      "name": "Richart · 好饗刷",
+      "rate": 3.3,
+      "source": "ts",
+      "start": "2026-07-01",
+      "end": "2027-12-31",
+      "note": "餐飲類別須符合收單認定；逐筆捨去；上限依官方細則",
+      "level1": 1.3,
+      "rounding": "floor",
+      "status": "pending"
+    },
+    {
+      "id": "px",
+      "items": [
+        "全聯"
+      ],
+      "name": "全支付＋台新卡",
+      "rate": 0,
+      "source": "px",
+      "start": "2026-12-04",
+      "end": "2026-12-31",
+      "note": "週六日單筆滿1200送36全點；每週36點，限量；不疊加Richart指定通路",
+      "flat": 36,
+      "min": 1200,
+      "days": [
+        0,
+        6
+      ],
+      "condition": "px"
+    }
+  ],
+  "notes": [
+    {
+      "items": [
+        "@bills"
+      ],
+      "text": "一般刷卡回饋不直接套用；請先確認繳款期限及手續費。"
+    },
+    {
+      "items": [
+        "健保費"
+      ],
+      "text": "健保署支援信用卡、本人帳戶、iPASS MONEY、全支付；超商條碼上限3萬元。",
+      "source": "nhi"
+    },
+    {
+      "items": [
+        "健保費",
+        "燃料費（公路養管費）"
+      ],
+      "text": "icash Pay 支援此類繳費；信用卡限指定銀行（含台新），掃帳單 QR 不支援信用卡。",
+      "source": "ic"
+    },
+    {
+      "items": [
+        "信用卡費"
+      ],
+      "text": "優先使用發卡銀行扣繳或免手續費轉帳；icash Pay 公告代收銀行未列你的三家發卡銀行。",
+      "source": "ic"
+    },
+    {
+      "items": [
+        "@tax"
+      ],
+      "text": "查詢當期繳稅方式與各銀行手續費。",
+      "source": "tax"
+    },
+    {
+      "items": [
+        "@bills"
+      ],
+      "text": "全支付繳費活動：週一帳戶付款登錄加碼1%，適用項目、上限及名額未完整確認，不排名。",
+      "source": "bill",
+      "end": "2026-12-31"
+    },
+    {
+      "items": [
+        "50嵐（五十嵐）"
+      ],
+      "text": "Chill刷最高10%；加碼上限與門市認定未完整確認，暫不排名。",
+      "source": "ts",
+      "end": "2026-12-31"
+    },
+    {
+      "items": [
+        "爭鮮",
+        "麥當勞",
+        "肯德基",
+        "50嵐（五十嵐）",
+        "屈臣氏",
+        "寶雅",
+        "小北百貨"
+      ],
+      "text": "賴點偶數日加碼5%：12月已於12/12 21:00額滿，不列排名。",
+      "source": "lai",
+      "end": "2026-12-31"
+    },
+    {
+      "items": [
+        "7-11"
+      ],
+      "text": "icash Pay 指定卡10%活動未列你的卡；其他付款活動見官方。",
+      "source": "seven",
+      "end": "2026-12-31"
+    },
+    {
+      "items": [
+        "@all"
+      ],
+      "text": "會員點數、個人優惠券及其他支付活動尚未核實，不計入回饋。"
+    }
+  ]
+}
